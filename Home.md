@@ -1,0 +1,1 @@
+The notetaking system, is a component which aims mainly to interact with the storyline, the e-portfolio.Our note taking system is implemented in Laravel.It has first of all some basics  function such as the creation of new note, editing new note, store note, add tags, share your note
