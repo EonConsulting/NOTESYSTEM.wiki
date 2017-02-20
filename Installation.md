@@ -71,7 +71,7 @@ Docker Hub page
 
 A script to install BookStack on a fresh instance of Ubuntu 16.04 is available. This script is ONLY FOR A FRESH OS, It will install Nginx, MySQL 5.7, & PHP7 and could OVERWRITE any existing web setup on the machine. It also does not set up mail settings or configure system security so you will have to do those separately. You can use the script as a reference if you’re installing on a non-fresh machine.
 
-Link to installation script
+visit ubuntu 16.04 installation script
 
 Running the Script
 
