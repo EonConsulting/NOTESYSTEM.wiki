@@ -2,11 +2,17 @@ Requirements
 BookStack has similar requirements to Laravel:
 
 PHP >= 5.6.4, Will need to be usable from the command line.
+
 PHP Extensions: OpenSSL, PDO, MBstring, Tokenizer, GD, MySQLND, Tidy
+
 MySQL >= 5.6
+
 Git (Not strictly required but helps manage updates)
+
 Composer
-Instructions
+
+# **Instructions**
+
 Ensure the above requirements are met before installing.
 
 This project currently uses the release branch of the BookStack GitHub repository as a stable channel for providing updates. The installation is currently somewhat complicated and will be made simpler in future releases. Some PHP/Laravel experience will currently benefit.
@@ -14,6 +20,7 @@ This project currently uses the release branch of the BookStack GitHub repositor
 Clone the release branch of the BookStack GitHub repository into a folder.
 
 git clone https://github.com/BookStackApp/BookStack.git --branch release --single-branch
+
 cd into the application folder and run composer install.
 
 Copy the .env.example file to .env and fill with your own database and mail details.
@@ -31,37 +38,52 @@ Run php artisan migrate to update the database.
 Done! You can now login using the default admin details admin@admin.com with a password of password. It is recommended to change these details directly after first logging in.
 
 URL Rewrite rules
+
 Apache
 
 Options +FollowSymLinks
+
 RewriteEngine On
 
 RewriteCond %{REQUEST_FILENAME} !-d
+
 RewriteCond %{REQUEST_FILENAME} !-f
+
 RewriteRule ^ index.php [L]
+
 Nginx
 
 location / {
+
     try_files $uri $uri/ /index.php?$query_string;
 }
-Docker Image
+
+**# Docker Image**
+
 A community built docker image is available for those that prefer to use a containerised version of BookStack. This image runs on Apache and PHP7. A docker compose file is also available to bring up a whole BookStack environment which includes MySQL 5.7. Here are the links for the docker image:
 
 GitHub repository including docker compose file
+
 Docker Hub page
-Ubuntu 16.04 Installation Script
+
+**# Ubuntu 16.04 Installation Script**
+
 A script to install BookStack on a fresh instance of Ubuntu 16.04 is available. This script is ONLY FOR A FRESH OS, It will install Nginx, MySQL 5.7, & PHP7 and could OVERWRITE any existing web setup on the machine. It also does not set up mail settings or configure system security so you will have to do those separately. You can use the script as a reference if you’re installing on a non-fresh machine.
 
 Link to installation script
 
 Running the Script
+
 # Ensure you have read the above information about what this script does before executing these commands.
 
 # Download the script
+
 wget https://raw.githubusercontent.com/BookStackApp/devops/master/scripts/installation-ubuntu-16.04.sh
 
 # Make it executable
+
 chmod a+x installation-ubuntu-16.04.sh
 
 # Run the script with admin permissions
+
 sudo ./installation-ubuntu-16.04.sh
