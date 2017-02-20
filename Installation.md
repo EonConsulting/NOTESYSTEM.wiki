@@ -85,6 +85,6 @@ wget https://raw.githubusercontent.com/BookStackApp/devops/master/scripts/instal
 
 chmod a+x installation-ubuntu-16.04.sh
 
-# Run the script with admin permissions
+**# Run the script with admin permissions**
 
 sudo ./installation-ubuntu-16.04.sh
