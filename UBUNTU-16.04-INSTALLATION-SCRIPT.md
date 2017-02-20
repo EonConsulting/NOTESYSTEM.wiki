@@ -1,6 +1,6 @@
-#!/bin/sh
-# This script will install a new BookStack instance on a fresh Ubuntu 16.04 server.
-# This script is experimental and does not ensure any security.
+**#!/bin/sh**
+**# This script will install a new BookStack instance on a fresh Ubuntu 16.04 server.**
+**# This script is experimental and does not ensure any security.**
 
 echo ""
 
@@ -18,7 +18,7 @@ apt install -y git nginx curl php7.0 php7.0-curl php7.0-mbstring php7.0-ldap php
 
 php7.0-tidy php7.0-xml php7.0-zip php7.0-gd php7.0-mysql mysql-server-5.7 mcrypt
 
-# Set up database
+**# Set up database**
 
 DB_PASS="$(head /dev/urandom | tr -dc A-Za-z0-9 | head -c 13)"
 
@@ -28,7 +28,7 @@ mysql -u root --execute="CREATE USER 'bookstack'@'localhost' IDENTIFIED BY '$DB_
 
 mysql -u root --execute="GRANT ALL ON bookstack.* TO 'bookstack'@'localhost';FLUSH PRIVILEGES;"
 
-# Download BookStack
+**# Download BookStack**
 
 cd /var/www
 
@@ -38,7 +38,7 @@ BOOKSTACK_DIR="/var/www/bookstack"
 
 cd $BOOKSTACK_DIR
 
-# Install composer
+**# Install composer**
 
 EXPECTED_SIGNATURE=$(wget https://composer.github.io/installer.sig -O - -q)
 
@@ -66,11 +66,11 @@ else
 
 fi
 
-# Install BookStack composer dependancies
+**# Install BookStack composer dependancies**
 
 php composer.phar install
 
-# Copy and update BookStack environment variables
+**# Copy and update BookStack environment variables**
 
 cp .env.example .env
 sed -i.bak 's/DB_DATABASE=.*$/DB_DATABASE=bookstack/' .env
@@ -79,19 +79,19 @@ sed -i.bak 's/DB_USERNAME=.*$/DB_USERNAME=bookstack/' .env
 
 sed -i.bak "s/DB_PASSWORD=.*\$/DB_PASSWORD=$DB_PASS/" .env
 
-# Generate the application key
+**# Generate the application key**
 
 php artisan key:generate --no-interaction
 
-# Migrate the databases
+**# Migrate the databases**
 
 php artisan migrate --no-interaction --force
 
-# Set file and folder permissions
+**# Set file and folder permissions**
 
 chown www-data:www-data -R bootstrap/cache public/uploads storage && chmod -R 755 bootstrap/cache public/uploads storage
 
-# Add nginx configuration
+**# Add nginx configuration**
 
 curl -s https://raw.githubusercontent.com/BookStackApp/devops/master/config/nginx > /etc/nginx/sites-available/bookstack
 
@@ -99,11 +99,11 @@ sed -i.bak "s/bookstack.dev/$DOMAIN/" /etc/nginx/sites-available/bookstack
 
 ln -s /etc/nginx/sites-available/bookstack /etc/nginx/sites-enabled/bookstack
 
-# Remove the default nginx configuration
+**# Remove the default nginx configuration**
 
 rm /etc/nginx/sites-enabled/default
 
-# Restart nginx to load new config
+**# Restart nginx to load new config**
 
 service nginx restart
 
