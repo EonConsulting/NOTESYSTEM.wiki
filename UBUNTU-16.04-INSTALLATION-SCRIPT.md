@@ -1,4 +1,4 @@
-**#!/bin/sh**
+******#!/bin/sh**
 
 **# This script will install a new BookStack instance on a fresh Ubuntu 16.04 server.**
 
