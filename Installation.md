@@ -1,4 +1,5 @@
-Requirements
+**# Requirements**
+
 BookStack has similar requirements to Laravel:
 
 PHP >= 5.6.4, Will need to be usable from the command line.
