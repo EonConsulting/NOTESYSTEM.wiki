@@ -36,7 +36,7 @@ This project currently uses the release branch of the BookStack GitHub repositor
 
 9)Run php artisan migrate to update the database.
 
-10)Done! You can now login using the default admin details **admin@admin.com** with a password of **admin@admin.com**. It is recommended to change these details directly after first logging in.
+10)Done! You can now login using the default admin details **admin@admin.com** with a password of **admin@admin**. It is recommended to change these details directly after first logging in.
 
 URL Rewrite rules
 
