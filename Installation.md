@@ -75,7 +75,7 @@ visit ubuntu 16.04 installation script
 
 Running the Script
 
-# Ensure you have read the above information about what this script does before executing these commands.
+ Ensure you have read the above information about what this script does before executing these commands.
 
 # Download the script
 
