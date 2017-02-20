@@ -1,5 +1,7 @@
 **#!/bin/sh**
+
 **# This script will install a new BookStack instance on a fresh Ubuntu 16.04 server.**
+
 **# This script is experimental and does not ensure any security.**
 
 echo ""
